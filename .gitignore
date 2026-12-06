@@ -1,6 +1,7 @@
-.venv/
-data/
-__pycache__/
-Kronos/
 *.csv
 .DS_Store
+.venv*/
+.venv/
+Kronos/
+__pycache__/
+data/
