@@ -1,0 +1,6 @@
+torch
+chronos-forecasting
+pandas
+numpy
+requests
+matplotlib
