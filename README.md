@@ -1,6 +1,6 @@
 # ChartPrediction
 
-Walk-forward evaluation of time-series models (Chronos-Bolt, Kronos) on Delta Exchange BTC futures candles, compared against naive baselines.
+Walk-forward evaluation of time-series models (Chronos-Bolt, Kronos) on Delta Exchange BTCUSDT 5-minute candles, compared against a naive flat-price baseline.
 
 ## Setup
 
@@ -10,15 +10,26 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+For Kronos, clone its code into the repo (the folder is git-ignored):
+
+```bash
+git clone https://github.com/shiyu-coder/Kronos.git
+pip install -r Kronos/requirements.txt
+```
+
 ## Run
 
 ```bash
-python fetch_delta.py    # download 5m candles to data/
-python baseline.py       # naive benchmarks on the held-out last 20%
-python eval_chronos.py   # Chronos-Bolt zero-shot test on the same period
+python fetch_delta.py          # download 180 days of 5m candles to data/
+python baseline.py             # flat-price benchmark on the last 20%
+python eval_chronos.py         # Chronos-Bolt on the last 20%
+python multi_period.py chronos # Chronos-Bolt across 5 separate time blocks
+python multi_period.py kronos  # Kronos-small across the same 5 blocks
 ```
+
+Each `multi_period.py` run saves `results_<model>.csv` (git-ignored) with per-block numbers.
 
 ## Notes
 
 - Data and model folders are excluded from git (see `.gitignore`).
-- The test period is never used for tuning. Compare every model against `baseline.py` on the same split.
+- Compare every model against the flat baseline on the same windows. Don't tune settings on a period you plan to report.
