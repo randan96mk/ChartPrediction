@@ -24,7 +24,7 @@ start_time = time.time()
 for i, t in enumerate(windows, 1):
     ctx = torch.tensor(close[t - CTX:t])  # only past data is visible to the model
     q, _ = pipe.predict_quantiles(
-        context=ctx, prediction_length=H, quantile_levels=[0.1, 0.5, 0.9]
+        inputs=ctx, prediction_length=H, quantile_levels=[0.1, 0.5, 0.9]
     )
     preds.append(q[0, -1, 1].item())  # median forecast at the end of the hour
     last.append(close[t - 1])
