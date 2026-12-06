@@ -1,7 +1,7 @@
 import numpy as np, pandas as pd, torch
 from chronos import BaseChronosPipeline
 
-df = pd.read_csv("data/BTCUSD_5m.csv", index_col=0, parse_dates=True)
+df = pd.read_csv("data/BTCUSDT_5m.csv", index_col=0, parse_dates=True)
 close = df["close"].values.astype(np.float32)
 n = len(close)
 CTX, H = 512, 12

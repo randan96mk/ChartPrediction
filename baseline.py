@@ -1,6 +1,6 @@
 import numpy as np, pandas as pd
 
-df = pd.read_csv("data/BTCUSD_5m.csv", index_col=0, parse_dates=True)
+df = pd.read_csv("data/BTCUSDT_5m.csv", index_col=0, parse_dates=True)
 close = df["close"].values
 H = 12                      # forecast 12 bars = 1 hour
 n = len(close)
