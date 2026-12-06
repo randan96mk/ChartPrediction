@@ -44,6 +44,8 @@ else:  # kronos
     print("Loading Kronos-small (first run downloads the model)...", flush=True)
     tokenizer = KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base")
     model = Kronos.from_pretrained("NeoQuasar/Kronos-small")
+    model.eval()      # turn off dropout; Apple's GPU backend doesn't support it in attention
+    tokenizer.eval()
     predictor = KronosPredictor(model, tokenizer, max_context=512)
     torch.manual_seed(0)  # sampling is random; fix the seed so runs are repeatable
 
